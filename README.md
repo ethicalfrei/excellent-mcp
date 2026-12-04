@@ -17,8 +17,8 @@ drafts for your review, and — when you allow it — make everyday changes you 
 | Excellent Reference (free) | `https://beexcellent.ai/api/mcp/public` (Streamable HTTP) | None | `ai.beexcellent/reference` |
 
 - **Docs:** [beexcellent.ai/mcp](https://beexcellent.ai/mcp)
-- **Tools:** the signed-in connector lists 96 tools — 94 for your group's records (29 that read, 22 that
-  draft, 43 that make changes you can undo) and the free server's two read tools.
+- **Tools:** the signed-in connector lists 98 tools — 96 for your group's records (29 that read, 22 that
+  draft, 45 that make changes you can undo) and the free server's two read tools.
 - **Claude plugin:** [`plugins/excellent`](plugins/excellent) adds seventeen ready-made workflows on top of the
   connector.
 
