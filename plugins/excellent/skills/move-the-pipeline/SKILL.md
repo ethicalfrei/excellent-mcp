@@ -27,6 +27,7 @@ event, read back its title, date, stage, guest count and room before changing it
 | "this lead is real, make it an event" | `convert_lead_to_event` |
 | "move it to tentative / confirm it / it's done / we lost it" | `set_event_status` |
 | "they're 80 now" | `set_event_guest_count` |
+| "they guaranteed 110 by the 20th" | `set_event_guarantee` (`guaranteed_count`, `guarantee_due_on`; the party size stays as it is) |
 | "call it the Adler–Kim wedding" | `rename_event` |
 | "the host is Dana Kim now" | `set_event_host` (`party_id` of a contact, or `host_name` + `host_email`) |
 | "add the planner, Jo, to the event" | `add_event_contact` (`party_id`, `role`) |
