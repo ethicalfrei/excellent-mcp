@@ -1,6 +1,6 @@
 # Excellent for Claude
 
-Ready-made workflows for restaurant groups on [Excellent](https://beexcellent.ai), the operating platform
+Ready-made workflows for restaurant groups on Excellent, the operating platform
 for private dining and events, marketing and staff. The plugin connects Claude to your Excellent workspace
 and adds seventeen skills that know how to answer the questions an events, marketing or operations lead asks
 every week, using Excellent's own tools — the connector’s 103: 101 for your group's records (31 that read, 23
@@ -53,30 +53,21 @@ person to review and decide in Excellent, and — on a connection you allowed to
 
 ## Use it
 
-1. Install the plugin. In Claude Code:
-
-   ```
-   /plugin marketplace add ethicalfrei/excellent-mcp
-   /plugin install excellent@excellent
-   ```
-
-   Then connect the **Excellent** connector (in Claude Code, run `/mcp`) and sign in to
-   Excellent. You need an Excellent account on your group's team.
+1. Install the plugin from Claude's plugin directory, then sign in to Excellent when Claude first asks to
+   connect. You need an Excellent account on your group's team.
 2. Ask in your own words, like the examples above.
 
 ## Data handling
 
-This plugin sends data to exactly one place: **Excellent** (`https://beexcellent.ai`), through the connector
-at `https://beexcellent.ai/api/mcp`, only when Claude calls an Excellent tool on your behalf. What it sends
-is the tool's input (for example, a date and party size, or a status filter); what comes back is your
-group's Excellent data that your account may see. You sign in with OAuth; no API key or password is stored
-in the plugin. The skills are instructions only: they contain no code and send nothing on their own.
+This plugin sends data to exactly one place: **Excellent's own servers**, through the Excellent connector the
+plugin adds, only when Claude calls an Excellent tool on your behalf. What it sends is the tool's input (for
+example, a date and party size, or a status filter); what comes back is your group's Excellent data that your
+account may see. You sign in with OAuth; no API key or password is stored in the plugin. The skills are
+instructions only: they contain no code and send nothing on their own.
 
-- Privacy policy: <https://beexcellent.ai/privacy>
-- Security: <https://beexcellent.ai/security>
-- Connector guide: <https://beexcellent.ai/mcp>
-- Support: <support@beexcellent.ai>
+Excellent's privacy policy, security page, connector guide and support contact are linked from this plugin's
+directory listing.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. The license text is in the LICENSE file.
