@@ -51,11 +51,10 @@ person to review and decide in Excellent, and — on a connection you allowed to
 - Each tool needs the access your connection was approved with (read; drafts; changes) and the role in
   Excellent the same action needs in the app; without them the tool refuses and says why.
 
-## Use it
+## What you need
 
-1. Install the plugin from Claude's plugin directory, then sign in to Excellent when Claude first asks to
-   connect. You need an Excellent account on your group's team.
-2. Ask in your own words, like the examples above.
+An Excellent account on your group's team. The first time Claude uses an Excellent tool, Excellent asks you to
+sign in and approve the connection. Then ask in your own words, like the examples above.
 
 ## Data handling
 
