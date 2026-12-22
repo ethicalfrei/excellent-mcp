@@ -24,6 +24,8 @@ event, read back its title, date, stage, guest count and room before changing it
 | "mark this inquiry contacted / qualified / lost" | `set_lead_status` (`new`, `contacted`, `qualified`, `lost`) |
 | "snooze it until Monday" | `snooze_lead` with `until` (an ISO instant; leave it out to unsnooze) |
 | "give it to Maria" / "I'll take this one" | `assign_lead` (`user_id` of a team member; leave it out for the person themselves) |
+| "give it to whoever it should go to" | `assign_lead` with `follow_routing`: true. The rules' own choice, with the reason, is `routing` on `list_leads`. If no rule names someone, or the rules could not be checked, ask who should have it |
+| "that form should be the Harbor's" | `move_lead_form` (`form_id` from `inquiry_forms` on `list_leads`, `location_id` or `all_locations`). Its open inquiries move with it, so say so first |
 | "this lead is real, make it an event" | `convert_lead_to_event` |
 | "move it to tentative / confirm it / it's done / we lost it" | `set_event_status` |
 | "they're 80 now" | `set_event_guest_count` |

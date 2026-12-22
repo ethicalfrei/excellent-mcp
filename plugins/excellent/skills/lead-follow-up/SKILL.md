@@ -14,7 +14,8 @@ For one inquiry the person names, `search` it (`kind: "lead"`), read back who is
 size and what they wrote, check its rooms as in step 3 below, and go straight to drafting its reply. Otherwise:
 
 1. `list_leads` with `status: "new"` (and, if the person asks, a second call with `status: "contacted"`).
-   Keep paging with the answer's `next_offset` until it is null.
+   Keep paging with the answer's `next_offset` until it is null. Each open one says who has it (`assigned_to`) and
+   who the group's rules give it to (`routing`).
 2. `agenda` (default 7 days) — its `leads_waiting` names the inquiries nobody has answered yet, which is the
    most urgent set.
 3. For each inquiry that names a date and a party size, call `space_availability` with that `date` and
