@@ -16,7 +16,7 @@ records a payment, sends an invoice or contacts a guest.
 2. `list_invoices` with `status: "partial"`, then `status: "sent"` — paging with `next_offset` until null.
    Each row carries the total, deposit due, amount paid and linked event.
 3. For an invoice the person asks about, `get_invoice` with its id from `list_invoices` reads it in full:
-   every line, the totals, the deposit due and amount paid, its event (id and title) and its payment schedule.
+   every line, the totals and the named charges in them, the deposit due and amount paid, its event (id and title) and its payment schedule.
    `get_event` on that event shows every payment; for an installment in `payments_due`, take the `event_id`
    from there.
 
@@ -44,8 +44,12 @@ client total). If the event already has an invoice, don't draft a second one: re
 correct it (step 4). If the agreed document says some prices are still to be confirmed, or no tax and service
 rates are set yet, its total is partial: say so and ask for the missing figures. Draft the invoice with
 `draft_invoice`: the `event_id`, its `lines` (each a `label`, a whole
-`qty` and a `unit_price_minor` in cents, taken from what was agreed — never an invented price), and any
-`tax_minor` / `fee_minor` the agreement states. Excellent computes the totals and the deposit from the
+`qty` and a `unit_price_minor` in cents, taken from what was agreed — never an invented price), and `charges`:
+each service charge, fee, gratuity and tax the agreement states, with its `kind`, the `label` the client reads,
+its `amount_minor` in cents and, only when the person gives one, a `note`. The invoice never works out tax, so
+send each tax as its own `tax` charge. If there is a gratuity and nobody has said whether it is taxed, ask; never
+assume. With only the two totals to go on, send `tax_minor` / `fee_minor` instead (never both ways at once): the
+invoice then shows just Tax and Fee. Excellent computes the totals and the deposit from the
 group's deposit schedule. Give back the figures and the review link: the person checks it and sends it from
 the invoice page in Excellent. Nothing is sent from here. To find the link again, `get_review_link` with `kind`
 `invoice` and the invoice's `id`.
@@ -56,8 +60,9 @@ Find the invoice (`list_invoices` with `status: "draft"`, or the id `draft_invoi
 with `get_invoice`. Only an invoice whose `revisable` is true can change here; when it is false, tell the
 person why in the words of `not_revisable_because`, and don't try. Say what will change first.
 
-- **Correct it:** `revise_invoice_draft` with the `invoice_id` and what changes — `title`, `tax_minor`,
-  `fee_minor`, or `lines`. `lines` replaces every line, so start from the `lines` `get_invoice` returned
+- **Correct it:** `revise_invoice_draft` with the `invoice_id` and what changes — `title`, `lines`, and
+  either `charges` or `tax_minor` / `fee_minor`. `charges` replaces every charge, so start from the ones
+  `get_invoice` returned; changing `tax_minor` or `fee_minor` alone clears the names. `lines` replaces every line, so start from the `lines` `get_invoice` returned
   (`label`, `qty`, `unit_price_minor`, in order), change only the lines the person asked about, and pass the
   whole list back with every other line exactly as it was. Excellent re-derives the totals and re-prices the
   deposit for the party size.
