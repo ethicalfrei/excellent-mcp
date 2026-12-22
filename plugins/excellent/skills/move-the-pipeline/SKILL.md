@@ -44,6 +44,11 @@ lapsed.
 If a change is refused — a hold on the room, a double booking, a block, capacity — say why in plain words and
 offer what would work. Never retry around a refusal.
 
+**A busy day asks the person.** Confirming, moving to a new date, or converting can be refused `busy_day`: the day already has as many events
+as the location set. Nothing was changed. Name the day and the events it lists, ask whether to go ahead, and only on their
+yes repeat the same call with `override_busy_day: true`. Never set it on a first call or on your own judgment, and an
+earlier yes to the change is not a yes to this. If they say no, offer another date.
+
 ## 3. Wrap up
 
 List each change with its `change_id`. If the person asks to take one back, use `undo` with that id (see the
