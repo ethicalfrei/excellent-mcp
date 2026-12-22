@@ -17,8 +17,8 @@ drafts for your review, and — when you allow it — make everyday changes you 
 | Excellent Reference (free) | `https://beexcellent.ai/api/mcp/public` (Streamable HTTP) | None | `ai.beexcellent/reference` |
 
 - **Docs:** [beexcellent.ai/mcp](https://beexcellent.ai/mcp)
-- **Tools:** the signed-in connector lists 105 tools — 103 for your group's records (31 that read, 25 that
-  draft, 47 that make changes you can undo) and the free server's two read tools.
+- **Tools:** the signed-in connector lists 106 tools — 104 for your group's records (31 that read, 25 that
+  draft, 48 that make changes you can undo) and the free server's two read tools.
 - **Claude plugin:** [`plugins/excellent`](plugins/excellent) adds seventeen ready-made workflows on top of the
   connector.
 
@@ -29,7 +29,7 @@ change made in this repository directly is overwritten by the next one; write to
 ## What you can ask for
 
 - What the coming days hold by venue: bookings, holds about to lapse, payments coming due and inquiries
-  nobody has answered
+  nobody has answered, with your own open to-dos beside them
 - One event in full: host and contacts, menu (and where the contract, proposal and BEOs disagree),
   documents and signatures, invoices, installments and payments, and its seating and custom fields
 - One invoice in full: every line, the totals, deposit and amount paid, its payment schedule, and whether it

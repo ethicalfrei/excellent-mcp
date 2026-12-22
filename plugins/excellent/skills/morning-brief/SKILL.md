@@ -16,7 +16,8 @@ Read-only, except the optional pre-shift note at the end, which is staged as a d
    - `dates`: each day's events (time, rooms, party size, host, balance);
    - `holds`: a hold with `lapses_in_window: true` needs a decision before it lapses;
    - `payments_due`: installments still owed that fall due in the window, overdue ones included;
-   - `leads_waiting`: the inquiries nobody has answered yet (a count and the newest few).
+   - `leads_waiting`: the inquiries nobody has answered yet (a count and the newest few);
+   - `todos`: the person's own open to-dos. `null` means they could not be read, not that there are none.
 3. `schedule_today` — who is on at each venue, the open shifts nobody is on yet, and each shift's warnings.
    If it answers that the module is not switched on, skip the staff section and say so in one line.
 
@@ -32,7 +33,9 @@ Then one short section per venue, today first:
 - **On shift** — people by role, open shifts, and any warning in plain words (for example "double booked at
   another venue").
 
-End with **Inquiries waiting**: name, date asked for, party size, and how long they have waited.
+End with **Inquiries waiting**: name, date asked for, party size, and how long they have waited. Then **Your
+to-dos**: the ones overdue or due today, and only if there are any. They are the person's own list, so
+leave them out of a brief written for the team and out of any pre-shift note.
 
 Amounts arrive in minor units (cents): divide by 100 and show them as money. Mark anything with
 `is_sample: true` as sample data.
