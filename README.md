@@ -58,9 +58,11 @@ change made in this repository directly is overwritten by the next one; write to
   marketing lists. Every change returns a `change_id`, and `undo` puts it back, once, for 30 days unless
   someone has changed the record since
 
-Nothing is published, approved, sent, paid, imported or deleted from an assistant. Sending a reply or an
-invoice, finalizing a document, publishing a schedule, a post, a course or an email, committing an import,
-taking payments and deleting anything stay with a person in Excellent.
+Nothing is published, approved, sent, paid or imported from an assistant. Sending a reply or an invoice,
+finalizing a document, publishing a schedule, a post, a course or an email, committing an import and taking
+payments stay with a person in Excellent. A record an assistant removes is hidden, not deleted, and can be
+restored. One exception: removing a team member deletes for good their profile photo and any allergy or
+dietary record they shared.
 
 The **free reference server** needs no account. It answers how Excellent works from its own help text
 (`excellent_help`), searches Excellent's public feature, comparison and blog pages

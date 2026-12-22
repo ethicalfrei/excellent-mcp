@@ -47,7 +47,9 @@ person to review and decide in Excellent, and — on a connection you allowed to
 - In Partner documents Claude writes the words and Excellent computes every figure from your own records; a
   number in Claude's text never becomes a figure in a table.
 - It never sends an email or text, takes or records a payment, publishes anything, approves its own drafts,
-  commits an import, deletes a record or changes settings. Those stay with a person in Excellent.
+  commits an import or changes settings. Those stay with a person in Excellent.
+- A record it removes is hidden, not deleted, and can be restored. One exception: removing a team member
+  deletes for good their profile photo and any allergy or dietary record they shared.
 - Each tool needs the access your connection was approved with (read; drafts; changes) and the role in
   Excellent the same action needs in the app; without them the tool refuses and says why.
 

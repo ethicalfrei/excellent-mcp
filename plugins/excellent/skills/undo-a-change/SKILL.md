@@ -17,7 +17,9 @@ Call `undo` with the `change_id`. A value it replaced is put back (a status, a b
 event's extra rooms, a table's seats, one custom field, a team member's details); a record it added is removed
 again (an event, a contact, a note, a hold, a room block or a venue's closure, a team member, a competency, a
 marketing list, contacts kept apart). An undone hold conversion puts the hold back where it stood, with the
-holds behind it back at their ranks, unless that room's hold queue has moved since.
+holds behind it back at their ranks, unless that room's hold queue has moved since. A removed event, room,
+concept or team member comes back too, but a removed team member's profile photo and any allergy or dietary
+record they shared do not: they were deleted for good at the removal. Say so.
 
 It is refused, and the change stands, when:
 
@@ -33,4 +35,4 @@ It is refused, and the change stands, when:
 Say what was undone, in the summary's words. Undo only what the person asks for, one change at a time.
 
 Safety: `undo` reverses only the change the person names, one at a time, within 30 days, and refuses rather
-than overwrite a later change. Nothing is sent, charged or deleted beyond putting that change back.
+than overwrite a later change. Nothing is sent or charged, and nothing else is changed.
