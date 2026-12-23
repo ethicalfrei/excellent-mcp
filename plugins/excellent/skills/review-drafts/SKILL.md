@@ -13,6 +13,7 @@ the person on Excellent's own review page, signed in as themselves; the link wor
 - Social posts and guest campaigns: `marketing` lists both queues with each draft's status.
 - Documents: `list_documents` (drafts carry a draft status) — proposals, BEOs, contracts, training documents
   and Partner documents. Invoices: `list_invoices` with `status: "draft"`.
+- Website changes: `pending_reviews` with `kind: "website"`; `website_status` counts them for each website.
 - Staff shifts: `schedule_week` shows each venue's unpublished changes.
 - A draft made earlier in this conversation — a course, an event email or a staged import among them: use
   the id its tool returned.
@@ -20,7 +21,7 @@ the person on Excellent's own review page, signed in as themselves; the link wor
 ## 2. Get a link for each
 
 Call `get_review_link` with the draft's `kind` and its `id`: `post`, `campaign`, `card`, `reply`, `invoice`,
-`preshift`, `shift`, `document` (a Partner document too), `course`, `template` (an event email) or `import`.
+`preshift`, `shift`, `document` (a Partner document too), `course`, `template` (an event email), `website` or `import`.
 The answer gives the link and until when it works when the person may decide that draft; otherwise it says
 who can.
 
@@ -29,6 +30,7 @@ who can.
 One line per draft: what it is, what the person will be asked, and the link:
 
 - post or campaign — approve or reject;
+- website change — accept (into the website's draft, not onto the live site) or discard;
 - thank-you card, pre-shift note, course or event email — publish or discard;
 - reply — send or discard;
 - invoice, shift or document — keep or discard (an invoice is sent, and a document finalized, from its own

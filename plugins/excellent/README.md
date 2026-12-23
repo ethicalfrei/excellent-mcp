@@ -3,7 +3,7 @@
 Ready-made workflows for restaurant groups on Excellent, the operating platform
 for private dining and events, marketing and staff. The plugin connects Claude to your Excellent workspace
 and adds seventeen skills that know how to answer the questions an events, marketing or operations lead asks
-every week, using Excellent's own tools — the connector’s 107: 105 for your group's records (31 that read, 25
+every week, using Excellent's own tools — the connector’s 110: 108 for your group's records (33 that read, 26
 that draft, 49 that make changes you can undo) and two free read tools.
 
 You ask as yourself, with your own Excellent role. Claude reads your group's live data, stages drafts for a
