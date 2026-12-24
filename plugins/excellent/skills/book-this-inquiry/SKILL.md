@@ -35,6 +35,8 @@ another hold is ahead of the guest's, or once the hold has lapsed. Otherwise:
 
 1. `convert_lead_to_event` with the `lead_id` — the event is created at the lead stage, its host the contact
    holding the inquiry's email. A lead converted already answers its event; use that one.
+   If it is refused `location_needed`, nothing was changed: the group has several locations and the inquiry names none.
+   Name them, ask the person which, and repeat the call with `location` set to that id. Never choose one yourself.
 2. Then one of:
    - **Book the room:** `book_room` with the `event_id`, the `space` and the window (`starts_at`, `ends_at`, ISO
      instants with the venue's offset). If it is refused for a different venue day, ask before retrying with
